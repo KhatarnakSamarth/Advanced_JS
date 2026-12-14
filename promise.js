@@ -1,75 +1,32 @@
-const promise1 = new Promise((resolve, reject) => {
-    let success = true;
+/**
+ * A promises is an object representing the eventual completion (or failure) of an async operation and its resulting value.
+ * Promise state:
+ * A promise is always in one of the 3  mutually exclusive states:
+ * 1. Pending- Initail State (Neither fulfilled nor resolved)
+ * 2. Fulfilled- Operation completed successfully and the promise now has a value.
+ * 3. Rejected- Operation failed and the promise now hasa reason(error)
+ */
+
+const fetchUserData = new Promise((resolve, reject) => {
+  let success = true;  //Here could be a database query, network response or API calling.
+  setTimeout(() => {
     if (success) {
-        resolve({
-            id: 73676463866487,
-            username: 'John Doe'
-        })
+      resolve({ id: 101, username: "Zishan" });
+    } else {
+      reject("failed to fetch the user data");
     }
-    else {
-        reject(new Error("Data not Fetched"))
-    }
-})
-
-
-promise1.then(response => console.log(response)).catch(error => console.log(error.message))
-
-
-
-
-const promise2 = new Promise((resolve, reject) => {
-    let success = true;
-    if (success) {
-        resolve({
-            id: 73676463866487,
-            username: 'John Doe'
-        })
-    }
-    else {
-        reject(new Error("Data not Fetched"))
-    }
-})
-
-
-promise2.then(response => console.log(response)).catch(error => console.log(error.message))
-
-
-
-// If All resolved, then Prints data of all
-// Else Rejected, then prints Error of one getting Error
-Promise.all([promise1, promise2])
-.then((responses) => {
-    console.log(responses);
-})
-.catch((error) => {
-    console.log(error.message);
+  }, 1000);
 });
 
+fetchUserData
+  .then((user) => {
+    return user.username
+  })
+  .then((username)=>{
+    console.log("Hello,", username);
+    
+  })
+  .catch((err) => {
+    console.log(err);
+  });
 
-// If One resolved, then Prints data of that 
-// Else Rejected, then prints Error of one getting Error
-Promise.race([promise1, promise2])
-    .then((responses) => {
-        console.log(responses);
-    })
-    .catch((error) => {
-        console.log(error.message);
-    });
-
-// Returns An Array of status (Resolved or rejected) 
-// and value of the Promise (Resoved message or Error Message)
-Promise.allSettled([promise1, promise2])
-    .then((responses) => {
-        console.log(responses);
-    })
-    .catch((error) => {
-        console.log(error.message);
-    });
-
-Promise.any([promise1, promise2])
-    .then((responses) => {
-        console.log(responses);
-    })
-    .catch((error) => {
-        console.log(error.message);
-    });

@@ -1,5 +1,10 @@
-const calculate_area = (radius) => {
-    return (22*radius*radius)/7;
-}
+// const {calculate_area, calculate_perimeter} = require('./index')
+import { isCastVote } from './esm.js';
+console.log((isCastVote(24)));
 
-export {calculate_area};
+
+
+
+
+
+// node main.js
